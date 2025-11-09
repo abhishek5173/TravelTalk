@@ -1,12 +1,12 @@
 import axios from "axios";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";
 import {
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -23,6 +23,8 @@ const ticketspage = () => {
   const RESOLVE = `${baseURL}/tourist-chatbot/delete-escalated_chat`;
 
   const scrollRef = React.useRef<ScrollView>(null);
+
+  const router = useRouter();
 
   const { data } = useLocalSearchParams();
   const ticket = JSON.parse(data as string);
@@ -78,6 +80,7 @@ const ticketspage = () => {
        const response = await axios.delete(RESOLVE, {data: payload})
        console.log(response.data) 
        setresolveloading(false)
+       router.replace("/")
     } catch (error) {
         console.error("Something Went Wrong", error)
         setresolveloading(false)
@@ -103,12 +106,12 @@ const ticketspage = () => {
 
   return (
     <SafeAreaView>
-      <ScrollView className="flex-1 p-6">
+      <ScrollView className="flex-1 p-2">
         <View className="border p-3 border-gray-700 rounded-xl mt-2 h-16">
           <View className="flex-row justify-between">
             <Text className="text-md font-bold">Ticket Info</Text>
             <Text
-              className={`${ticket.status === "live" ? "bg-green-400" : "bg-yellow-700"} pr-2 p-1 rounded-xl`}
+              className={`${ticket.status === "live" ? "bg-green-400" : "bg-yellow-700"} pr-2 p-1 text-white rounded-xl`}
             >
               🔻{ticket.status.charAt(0).toUpperCase() + ticket.status.slice(1)}
             </Text>
@@ -117,21 +120,21 @@ const ticketspage = () => {
             Created : {ticket.created_at.replace(" ", " At ")}
           </Text>
         </View>
-        <View className="flex-1 p-3 mt-5 border border-gray-700 rounded-xl">
-          <Text className="text-3xl">{ticket.title}</Text>
-          <Text className="font-semibold mt-4">
+        <View className="flex-1 p-3 mt-3 border border-gray-700 rounded-xl">
+          <Text className="text-2xl">{ticket.title}</Text>
+          <Text className="font-semibold mt-2">
             Created : {ticket.created_at.replace(" ", " At ")}
           </Text>
-          <View className="bg-gray-200 p-3 mt-4 rounded-xl">
+          <View className="bg-gray-200 p-3 text-sm mt-2 rounded-xl">
             {ticket.description}
           </View>
-          <Text className="mt-6 p-1 font-bold text-md">Chat History</Text>
-          <View className="bg-gray-200 p-3 mt-5 rounded-xl">
+          <Text className="mt-2 p-1 font-bold text-md">Chat History</Text>
+          <View className="bg-gray-200 p-3 mt-2 rounded-xl">
             <ScrollView
               ref={scrollRef}
               showsVerticalScrollIndicator={false}
               showsHorizontalScrollIndicator={false}
-              className="h-80 mb-10 px-2"
+              className="h-80 mb-6 px-2"
               onContentSizeChange={() =>
                 scrollRef.current?.scrollToEnd({ animated: true })
               }
@@ -144,7 +147,7 @@ const ticketspage = () => {
                   }`}
                 >
                   <View
-                    className={`max-w-[80%] p-3 rounded-xl ${
+                    className={`max-w-[90%] p-2 rounded-xl ${
                       msg.type === "user"
                         ? "bg-blue-500"
                         : msg.type === "ai_guide"
@@ -153,7 +156,7 @@ const ticketspage = () => {
                     }`}
                   >
                     <Text className="text-white">{msg.text}</Text>
-                    <Text className="text-gray-300 text-xs mt-1">
+                    <Text className="text-gray-300 text-sm mt-1">
                       {msg.timestamp}
                     </Text>
                   </View>

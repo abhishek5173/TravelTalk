@@ -82,7 +82,7 @@ export default function HomeScreen() {
                           {item.title}
                         </Text>
                         <Text
-                          className={`${item.status === "live" ? "bg-green-400" : "bg-yellow-700"} p-1 rounded-xl pr-4`}
+                          className={`${item.status === "live" ? "bg-green-400" : "bg-yellow-700"} p-1 rounded-xl pr-4 text-white`}
                         >
                           🔻
                           {item.status.charAt(0).toUpperCase() +
